@@ -1157,7 +1157,7 @@
                     var response = await fetch('/api/chat', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-                        body: JSON.stringify({ messages: messages, novaMapsContext: window.getNovaMapsContext ? window.getNovaMapsContext() : undefined })
+                        body: JSON.stringify({ messages: messages, clientTime: { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "", utcOffsetMinutes: new Date().getTimezoneOffset() }, novaMapsContext: window.getNovaMapsContext ? window.getNovaMapsContext() : undefined })
                     });
                     var data = await response.json().catch(function() { return {}; });
                     if (!response.ok) throw new Error(data.error || 'MrBunny could not answer just now.');

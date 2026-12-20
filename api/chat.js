@@ -45,6 +45,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({
         messages: safeMessages,
+        ...(body?.clientTime ? { clientTime: body.clientTime } : {}),
         ...(body?.novaMapsContext && typeof body.novaMapsContext === "object" ? { novaMapsContext: body.novaMapsContext } : {})
       }),
       signal: AbortSignal.timeout(30000)
